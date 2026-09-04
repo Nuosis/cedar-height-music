@@ -1,6 +1,11 @@
 import { Button, Card } from '../components/core.jsx'
 import { useSiteConfig } from '../hooks/usePublicAPI.js'
 
+// External demo booking widget. "Free Demo Lesson" CTAs open this URL in a
+// new tab instead of the paid enrollment/Stripe modal. Verbatim per work
+// order guardrail 4.
+const DEMO_BOOKING_URL = 'https://link.musicteacherpros.com/widget/bookings/freemusicclass-3c59bb13-c7aa-43ff-b33c-1bb4f763a2ec'
+
 /**
  * About Page Component
  * Matches wireframe specifications exactly with hero, studio story, teacher card, and CTA sections
@@ -41,7 +46,9 @@ const AboutPage = ({ onEnrollClick }) => {
             <div className="about-hero-cta" data-measurement-point="about-hero-cta">
               <Button
                 variant="primary"
-                onClick={onEnrollClick}
+                href={DEMO_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="primary-cta"
                 data-measurement-point="about-primary-cta"
               >

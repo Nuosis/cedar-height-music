@@ -7,7 +7,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
 
   test.describe('Modal Opening and Closing', () => {
     test('should open modal when CTA button is clicked', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -21,7 +21,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should close modal when Escape key is pressed', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -35,7 +35,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should close modal when close button is clicked', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -52,7 +52,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should close modal when clicking outside (overlay)', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -71,7 +71,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
 
   test.describe('Modal Content and Structure', () => {
     test('should display modal with proper heading', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -92,7 +92,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should display progress indicator for multi-step flow', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -110,7 +110,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should have proper focus management', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -132,7 +132,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
 
   test.describe('Multi-Step Flow Navigation', () => {
     test('should navigate through enrollment steps', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -164,7 +164,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should validate required fields before proceeding', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -191,7 +191,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should handle instrument selection', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -217,7 +217,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should handle timeslot selection', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -254,7 +254,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
 
   test.describe('Form Validation and Submission', () => {
     test('should validate email format', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -285,7 +285,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should handle successful enrollment completion', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -332,7 +332,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     test('should display properly on mobile devices', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 667 })
       
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -355,7 +355,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     test('should handle touch interactions on mobile', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 667 })
       
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -386,7 +386,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
       // Simulate network failure
       await page.route('**/api/**', route => route.abort())
       
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -410,7 +410,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should provide helpful error messages', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -437,7 +437,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
 
   test.describe('Accessibility in Modal', () => {
     test('should trap focus within modal', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -461,7 +461,7 @@ test.describe('Enrollment Modal Interaction Tests', () => {
     })
 
     test('should return focus to trigger element when closed', async ({ page }) => {
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         // Focus the button before clicking
         await ctaButton.focus()

@@ -34,20 +34,24 @@ test.describe('Page Renders', () => {
       }
     });
 
-    test('should have working CTA buttons', async ({ page }) => {
+    test('should have working paid enrollment CTA buttons', async ({ page }) => {
       await page.goto('/');
 
-      // Look for enrollment CTA buttons
-      const ctaButtons = page.locator('.primary-cta, .btn-primary, button:has-text("Enroll")');
-      
+      // The primary in-hero CTA on the HomePage is now a "Free Demo Lesson"
+      // link to the external MusicTeacherPros booking widget. To exercise the
+      // paid enrollment modal here, scope to the Footer's paid Enroll button,
+      // which is always visible on both desktop and mobile and still opens
+      // the enrollment/Stripe modal.
+      const ctaButtons = page.locator('.footer-enroll-button');
+
       if (await ctaButtons.count() > 0) {
         const firstCTA = ctaButtons.first();
         await expect(firstCTA).toBeVisible();
-        
+
         // Click should open enrollment modal
         await firstCTA.click();
         await expect(page.locator('[role="dialog"]')).toBeVisible();
-        
+
         // Close modal for cleanup
         await page.keyboard.press('Escape');
       }
@@ -100,20 +104,22 @@ test.describe('Page Renders', () => {
       expect(hasTeacherContent).toBe(true);
     });
 
-    test('should have enrollment CTA', async ({ page }) => {
+    test('should have paid enrollment CTA', async ({ page }) => {
       await page.goto('/about');
 
-      // Should have enrollment buttons
-      const enrollButtons = page.locator('button:has-text("Enroll"), .primary-cta, .btn-primary');
-      
+      // The AboutPage in-hero "Free Demo Lesson" CTA is now an external link.
+      // Scope to the Footer's paid Enroll button, which is always visible on
+      // both desktop and mobile and still opens the enrollment/Stripe modal.
+      const enrollButtons = page.locator('.footer-enroll-button');
+
       if (await enrollButtons.count() > 0) {
         const firstEnrollButton = enrollButtons.first();
         await expect(firstEnrollButton).toBeVisible();
-        
+
         // Should open modal when clicked
         await firstEnrollButton.click();
         await expect(page.locator('[role="dialog"]')).toBeVisible();
-        
+
         // Close modal
         await page.keyboard.press('Escape');
       }

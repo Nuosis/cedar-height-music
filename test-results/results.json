@@ -1,7 +1,7 @@
 {
   "config": {
-    "configFile": "/Users/marcusswift/javascript/cedar-height-music-website/playwright.config.js",
-    "rootDir": "/Users/marcusswift/javascript/cedar-height-music-website/tests",
+    "configFile": "/workspace/chma-frontend/playwright.config.js",
+    "rootDir": "/workspace/chma-frontend/tests",
     "forbidOnly": false,
     "fullyParallel": true,
     "globalSetup": null,
@@ -11,7 +11,7 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
-      "actualWorkers": 3
+      "actualWorkers": 1
     },
     "preserveOutput": "always",
     "reporter": [
@@ -35,15 +35,15 @@
     "quiet": false,
     "projects": [
       {
-        "outputDir": "/Users/marcusswift/javascript/cedar-height-music-website/test-results",
+        "outputDir": "/workspace/chma-frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 1
         },
         "id": "chromium",
         "name": "chromium",
-        "testDir": "/Users/marcusswift/javascript/cedar-height-music-website/tests",
+        "testDir": "/workspace/chma-frontend/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -51,15 +51,15 @@
         "timeout": 30000
       },
       {
-        "outputDir": "/Users/marcusswift/javascript/cedar-height-music-website/test-results",
+        "outputDir": "/workspace/chma-frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 1
         },
         "id": "firefox",
         "name": "firefox",
-        "testDir": "/Users/marcusswift/javascript/cedar-height-music-website/tests",
+        "testDir": "/workspace/chma-frontend/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -67,15 +67,15 @@
         "timeout": 30000
       },
       {
-        "outputDir": "/Users/marcusswift/javascript/cedar-height-music-website/test-results",
+        "outputDir": "/workspace/chma-frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 1
         },
         "id": "webkit",
         "name": "webkit",
-        "testDir": "/Users/marcusswift/javascript/cedar-height-music-website/tests",
+        "testDir": "/workspace/chma-frontend/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -83,15 +83,15 @@
         "timeout": 30000
       },
       {
-        "outputDir": "/Users/marcusswift/javascript/cedar-height-music-website/test-results",
+        "outputDir": "/workspace/chma-frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 1
         },
         "id": "Mobile Chrome",
         "name": "Mobile Chrome",
-        "testDir": "/Users/marcusswift/javascript/cedar-height-music-website/tests",
+        "testDir": "/workspace/chma-frontend/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -99,15 +99,15 @@
         "timeout": 30000
       },
       {
-        "outputDir": "/Users/marcusswift/javascript/cedar-height-music-website/test-results",
+        "outputDir": "/workspace/chma-frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 1
         },
         "id": "Mobile Safari",
         "name": "Mobile Safari",
-        "testDir": "/Users/marcusswift/javascript/cedar-height-music-website/tests",
+        "testDir": "/workspace/chma-frontend/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -115,15 +115,15 @@
         "timeout": 30000
       },
       {
-        "outputDir": "/Users/marcusswift/javascript/cedar-height-music-website/test-results",
+        "outputDir": "/workspace/chma-frontend/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
-          "actualWorkers": 3
+          "actualWorkers": 1
         },
         "id": "iPad",
         "name": "iPad",
-        "testDir": "/Users/marcusswift/javascript/cedar-height-music-website/tests",
+        "testDir": "/workspace/chma-frontend/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -135,7 +135,7 @@
     "updateSnapshots": "missing",
     "updateSourceMethod": "patch",
     "version": "1.55.0",
-    "workers": 8,
+    "workers": 1,
     "webServer": {
       "command": "npm run dev",
       "url": "http://localhost:5173",
@@ -145,202 +145,50 @@
   },
   "suites": [
     {
-      "title": "maintenance-mode.spec.js",
-      "file": "maintenance-mode.spec.js",
+      "title": "ui/demo-link-cta.spec.js",
+      "file": "ui/demo-link-cta.spec.js",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "Maintenance Mode",
-          "file": "maintenance-mode.spec.js",
-          "line": 8,
+          "title": "Demo CTA wiring (Free Demo Lesson → external widget)",
+          "file": "ui/demo-link-cta.spec.js",
+          "line": 3,
           "column": 6,
           "specs": [
             {
-              "title": "should show normal website when VITE_UNDER_MAINTENANCE is False",
-              "ok": false,
+              "title": "No Stripe / checkout session is invoked by the Free Demo Lesson link",
+              "ok": true,
               "tags": [],
               "tests": [
                 {
                   "timeout": 30000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 5542,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  locator('main#main-content')\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main#main-content')\u001b[22m\n",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  locator('main#main-content')\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main#main-content')\u001b[22m\n\n    at /Users/marcusswift/javascript/cedar-height-music-website/tests/maintenance-mode.spec.js:14:53",
-                        "location": {
-                          "file": "/Users/marcusswift/javascript/cedar-height-music-website/tests/maintenance-mode.spec.js",
-                          "column": 53,
-                          "line": 14
-                        },
-                        "snippet": "  12 |     \n  13 |     // Should show normal website content\n> 14 |     await expect(page.locator('main#main-content')).toBeVisible()\n     |                                                     ^\n  15 |     \n  16 |     // Should not show maintenance message\n  17 |     await expect(page.getByText('We\\'re Making Some Improvements')).not.toBeVisible()"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/Users/marcusswift/javascript/cedar-height-music-website/tests/maintenance-mode.spec.js",
-                            "column": 53,
-                            "line": 14
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  locator('main#main-content')\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main#main-content')\u001b[22m\n\n\n  12 |     \n  13 |     // Should show normal website content\n> 14 |     await expect(page.locator('main#main-content')).toBeVisible()\n     |                                                     ^\n  15 |     \n  16 |     // Should not show maintenance message\n  17 |     await expect(page.getByText('We\\'re Making Some Improvements')).not.toBeVisible()\n    at /Users/marcusswift/javascript/cedar-height-music-website/tests/maintenance-mode.spec.js:14:53"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 1609,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-25T17:39:52.857Z",
+                      "startTime": "2026-09-03T23:38:24.814Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "/Users/marcusswift/javascript/cedar-height-music-website/test-results/maintenance-mode-Maintenan-34f4b--UNDER-MAINTENANCE-is-False-webkit/test-failed-1.png"
-                        },
-                        {
-                          "name": "video",
-                          "contentType": "video/webm",
-                          "path": "/Users/marcusswift/javascript/cedar-height-music-website/test-results/maintenance-mode-Maintenan-34f4b--UNDER-MAINTENANCE-is-False-webkit/video.webm"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/Users/marcusswift/javascript/cedar-height-music-website/test-results/maintenance-mode-Maintenan-34f4b--UNDER-MAINTENANCE-is-False-webkit/error-context.md"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/Users/marcusswift/javascript/cedar-height-music-website/tests/maintenance-mode.spec.js",
-                        "column": 53,
-                        "line": 14
-                      }
-                    }
-                  ],
-                  "status": "unexpected"
-                }
-              ],
-              "id": "746d4ec3cc4443393a0b-c107bd063253263ee4a4",
-              "file": "maintenance-mode.spec.js",
-              "line": 9,
-              "column": 3
-            },
-            {
-              "title": "should show coming soon page when VITE_UNDER_MAINTENANCE is True",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "location": {
-                        "file": "/Users/marcusswift/javascript/cedar-height-music-website/tests/maintenance-mode.spec.js",
-                        "line": 41,
-                        "column": 10
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "skipped",
-                      "duration": 420,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-09-25T17:39:52.854Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "location": {
-                            "file": "/Users/marcusswift/javascript/cedar-height-music-website/tests/maintenance-mode.spec.js",
-                            "line": 41,
-                            "column": 10
-                          }
-                        }
-                      ],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
-              "id": "746d4ec3cc4443393a0b-dc9860c4e5a5a90cc0a9",
-              "file": "maintenance-mode.spec.js",
-              "line": 24,
-              "column": 3
-            }
-          ]
-        },
-        {
-          "title": "Maintenance Mode Visual Tests",
-          "file": "maintenance-mode.spec.js",
-          "line": 45,
-          "column": 6,
-          "specs": [
-            {
-              "title": "should match coming soon page visual design",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "location": {
-                        "file": "/Users/marcusswift/javascript/cedar-height-music-website/tests/maintenance-mode.spec.js",
-                        "line": 49,
-                        "column": 10
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
-                      "status": "skipped",
-                      "duration": 420,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2025-09-25T17:39:52.854Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "location": {
-                            "file": "/Users/marcusswift/javascript/cedar-height-music-website/tests/maintenance-mode.spec.js",
-                            "line": 49,
-                            "column": 10
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "746d4ec3cc4443393a0b-b7b7f7b07935ebb9bce1",
-              "file": "maintenance-mode.spec.js",
-              "line": 46,
+              "id": "5dde44cd1a6748400349-8ecbad7ab33167bad8fd",
+              "file": "ui/demo-link-cta.spec.js",
+              "line": 100,
               "column": 3
             }
           ]
@@ -350,11 +198,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2025-09-25T17:39:52.577Z",
-    "duration": 6038.841,
-    "expected": 0,
-    "skipped": 2,
-    "unexpected": 1,
+    "startTime": "2026-09-03T23:38:23.468Z",
+    "duration": 3090.992,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
     "flaky": 0
   }
 }

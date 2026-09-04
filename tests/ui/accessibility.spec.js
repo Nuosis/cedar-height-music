@@ -26,7 +26,7 @@ test.describe('Accessibility Tests', () => {
       await page.goto('/')
       
       // Find the first CTA button
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.focus()
         await page.keyboard.press('Enter')
@@ -44,7 +44,7 @@ test.describe('Accessibility Tests', () => {
     test('should handle Space key on buttons', async ({ page }) => {
       await page.goto('/')
       
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.focus()
         await page.keyboard.press('Space')
@@ -61,7 +61,7 @@ test.describe('Accessibility Tests', () => {
     test('should trap focus in modal when open', async ({ page }) => {
       await page.goto('/')
       
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -122,7 +122,7 @@ test.describe('Accessibility Tests', () => {
       }
       
       // Check modal has proper ARIA attributes
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
@@ -344,7 +344,7 @@ test.describe('Accessibility Tests', () => {
       await page.goto('/')
       
       // Test modal opening announcement
-      const ctaButton = page.locator('.primary-cta').first()
+      const ctaButton = page.locator('.footer-enroll-button').first()
       if (await ctaButton.count() > 0) {
         await ctaButton.click()
         
