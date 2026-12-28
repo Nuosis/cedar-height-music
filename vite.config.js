@@ -4,14 +4,14 @@ import { defineConfig, version as viteVersion } from 'vite'
 import react from '@vitejs/plugin-react'
 import { visualizer } from 'rollup-plugin-visualizer'
 
-function getLockedViteVersion() {
+function getLockedPackageVersion(pkgName, fallback = '') {
   try {
     const lock = JSON.parse(
       readFileSync(new URL('./package-lock.json', import.meta.url), 'utf8'),
     )
-    return lock?.packages?.['node_modules/vite']?.version || viteVersion
+    return lock?.packages?.[`node_modules/${pkgName}`]?.version || fallback
   } catch {
-    return viteVersion
+    return fallback
   }
 }
 
@@ -40,7 +40,7 @@ export default defineConfig({
             tag: 'meta',
             attrs: {
               name: 'generator',
-              content: `Vite ${getLockedViteVersion()}`,
+              content: `Vite ${getLockedPackageVersion('vite', viteVersion)}`,
             },
             injectTo: 'head',
           },
@@ -57,6 +57,29 @@ export default defineConfig({
           })
         }
         return tags
+      },
+      generateBundle() {
+        const buildRevision = getBuildRevision()
+        const lockedViteVersion = getLockedPackageVersion('vite', viteVersion)
+        const reactRouterVersion = getLockedPackageVersion('react-router')
+        this.emitFile({
+          type: 'asset',
+          fileName: 'version.json',
+          source:
+            JSON.stringify(
+              {
+                revision: buildRevision,
+                commit: buildRevision,
+                git_sha: buildRevision,
+                sha: buildRevision,
+                build_revision: buildRevision,
+                vite: lockedViteVersion,
+                react_router: reactRouterVersion,
+              },
+              null,
+              2,
+            ) + '\n',
+        })
       },
     },
     // Bundle analyzer - only in analyze mode
