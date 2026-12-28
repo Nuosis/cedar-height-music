@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { defineConfig, version as viteVersion } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -14,6 +15,19 @@ function getLockedViteVersion() {
   }
 }
 
+function getBuildRevision() {
+  const envSha = process.env.VERCEL_GIT_COMMIT_SHA?.trim()
+  if (envSha) return envSha
+  try {
+    return execSync('git rev-parse HEAD', {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch {
+    return ''
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -21,7 +35,7 @@ export default defineConfig({
     {
       name: 'inject-vite-generator-meta',
       transformIndexHtml() {
-        return [
+        const tags = [
           {
             tag: 'meta',
             attrs: {
@@ -31,6 +45,18 @@ export default defineConfig({
             injectTo: 'head',
           },
         ]
+        const buildRevision = getBuildRevision()
+        if (buildRevision) {
+          tags.push({
+            tag: 'meta',
+            attrs: {
+              name: 'build-revision',
+              content: buildRevision,
+            },
+            injectTo: 'head',
+          })
+        }
+        return tags
       },
     },
     // Bundle analyzer - only in analyze mode
