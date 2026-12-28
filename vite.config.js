@@ -1,11 +1,38 @@
-import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
+import { defineConfig, version as viteVersion } from 'vite'
 import react from '@vitejs/plugin-react'
 import { visualizer } from 'rollup-plugin-visualizer'
+
+function getLockedViteVersion() {
+  try {
+    const lock = JSON.parse(
+      readFileSync(new URL('./package-lock.json', import.meta.url), 'utf8'),
+    )
+    return lock?.packages?.['node_modules/vite']?.version || viteVersion
+  } catch {
+    return viteVersion
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: 'inject-vite-generator-meta',
+      transformIndexHtml() {
+        return [
+          {
+            tag: 'meta',
+            attrs: {
+              name: 'generator',
+              content: `Vite ${getLockedViteVersion()}`,
+            },
+            injectTo: 'head',
+          },
+        ]
+      },
+    },
     // Bundle analyzer - only in analyze mode
     process.env.ANALYZE && visualizer({
       filename: 'dist/stats.html',
